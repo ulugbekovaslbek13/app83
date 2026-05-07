@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Pomodoro Timer</title>
+
+<style>
+body{
+  background:#0f172a;
+  color:white;
+  font-family:Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+.container{
+  background:#1e293b;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  width:320px;
+}
+
+#time{
+  font-size:60px;
+  margin:20px 0;
+  color:#38bdf8;
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#22c55e;
+  font-size:16px;
+}
+
+input{
+  width:60px;
+  padding:8px;
+  border:none;
+  border-radius:5px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⏳ Pomodoro Timer</h1>
+
+<p>Minutes:</p>
+<input type="number" id="minutes" value="25">
+
+<div id="time">25:00</div>
+
+<button onclick="start()">▶ Start</button>
+<button onclick="pause()">⏸ Pause</button>
+<button onclick="reset()">🔄 Reset</button>
+
+</div>
+
+<script>
+let timer;
+let totalSeconds = 25 * 60;
+let running = false;
+
+function updateDisplay() {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+
+  document.getElementById("time").innerText =
+    `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function start() {
+  if (running) return;
+
+  running = true;
+
+  timer = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds--;
+      updateDisplay();
+    } else {
+      clearInterval(timer);
+      running = false;
+      alert("Time is up! 🚀");
+    }
+  }, 1000);
+}
+
+function pause() {
+  clearInterval(timer);
+  running = false;
+}
+
+function reset() {
+  clearInterval(timer);
+  running = false;
+
+  const mins = document.getElementById("minutes").value || 25;
+
+  totalSeconds = mins * 60;
+
+  updateDisplay();
+}
+
+document.getElementById("minutes").addEventListener("change", reset);
+
+updateDisplay();
+</script>
+
+</body>
+</html>
